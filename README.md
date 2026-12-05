@@ -1,6 +1,6 @@
-# Quantulate-X QPlanner
+# Quosep QPlanner
 
-QPlanner is the execution-planning component of Quantulate-X.
+QPlanner is the execution-planning component of Quosep.
 
 It analyzes a QCI circuit, evaluates QSim backend capabilities against the caller's requested execution mode, and returns an explainable execution plan. It does not execute circuits or implement simulation backends.
 
@@ -57,6 +57,6 @@ QSim must not depend on QPlanner. QPlanner does not own backend implementations.
 
 The first planner is deterministic and capability-based. It does not predict runtime or memory, reserve resources, or choose approximate execution. Resource-aware ranking is deferred until QSim exposes comparable resource descriptors and Benchmarks provides calibration data.
 
-See the [QPlanner specification](https://github.com/quantulate-x/docs/blob/main/specifications/qplanner.md) for the normative contract.
+See the [QPlanner specification](https://github.com/quosep/docs/blob/main/specifications/qplanner.md) for the normative contract.
 
 **Implementation status:** Initial Rust planner is implemented with QCI circuit profiling, explicit backend selection, deterministic built-in automatic selection, request-level preflight, and rejection explanations. The GitHub Actions workflow runs formatting, Clippy, and unit tests.
