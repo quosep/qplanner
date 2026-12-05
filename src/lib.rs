@@ -1,5 +1,5 @@
-use quantulate_x_qci::{Circuit, Gate, Operation, ValidationError};
-use quantulate_x_qsim::{
+use quosep_qci::{Circuit, Gate, Operation, ValidationError};
+use quosep_qsim::{
     BackendId, BackendKind, BackendRegistry, ExecutionMode, ExecutionRequest, SimulationError,
 };
 use thiserror::Error;
@@ -303,7 +303,7 @@ fn rejection_for(backend: BackendId, error: SimulationError) -> CandidateRejecti
 #[cfg(test)]
 mod tests {
     use super::*;
-    use quantulate_x_qci::{GateOperation, Parameter};
+    use quosep_qci::{GateOperation, Parameter};
 
     fn circuit(num_qubits: u32) -> Circuit {
         Circuit::new(num_qubits)
@@ -403,7 +403,7 @@ mod tests {
         let mut registry = BackendRegistry::new();
         let external_id = BackendId::new("vendor.reference").unwrap();
         registry
-            .register(external_id.clone(), quantulate_x_qsim::StateVectorBackend)
+            .register(external_id.clone(), quosep_qsim::StateVectorBackend)
             .unwrap();
 
         assert!(registry.ids().contains(&external_id));
@@ -429,7 +429,7 @@ mod tests {
         registry
             .register(
                 BackendId::new("vendor.reference").unwrap(),
-                quantulate_x_qsim::StateVectorBackend,
+                quosep_qsim::StateVectorBackend,
             )
             .unwrap();
         let plan = planner
@@ -515,7 +515,7 @@ mod tests {
         let request = ExecutionRequest::new(
             ExecutionMode::Shots {
                 shots: 64,
-                output: quantulate_x_qsim::ShotOutput::AggregatedCounts,
+                output: quosep_qsim::ShotOutput::AggregatedCounts,
             },
             42,
         );
