@@ -20,9 +20,9 @@ QPlanner does not own circuit semantics, execution, gate implementations, optimi
 ## Example
 
 ```rust
-use quantulate_x_qci::Circuit;
-use quantulate_x_qplanner::{BackendSelection, Planner};
-use quantulate_x_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest};
+use quosep_qci::Circuit;
+use quosep_qplanner::{BackendSelection, Planner};
+use quosep_qsim::{BackendRegistry, ExecutionMode, ExecutionRequest};
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
     let circuit = Circuit::new(4);
