@@ -1,4 +1,7 @@
 use quosep_qci::{Circuit, Gate, Operation, ValidationError};
+
+/// QPlanner component SemVer.
+pub const QPLANNER_VERSION: &str = env!("CARGO_PKG_VERSION");
 use quosep_qsim::{
     BackendId, BackendKind, BackendRegistry, ExecutionMode, ExecutionRequest, SimulationError,
 };
