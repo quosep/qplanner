@@ -367,6 +367,7 @@ mod tests {
             gate: Gate::Rz,
             targets: vec![0],
             params: vec![Parameter::angle_radians(std::f64::consts::FRAC_PI_2)],
+            parameter_values: vec![],
             controls: vec![],
             op_id: None,
         }));
@@ -377,6 +378,7 @@ mod tests {
             gate: Gate::Rz,
             targets: vec![0],
             params: vec![Parameter::angle_radians(0.3)],
+            parameter_values: vec![],
             controls: vec![],
             op_id: None,
         }));
