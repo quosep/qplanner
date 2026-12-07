@@ -1,10 +1,10 @@
 [package]
 name = "quosep-qplanner"
-version = "0.1.1"
+version = "0.1.2"
 edition = "2021"
 description = "Deterministic execution planning for Quosep"
 
 [dependencies]
 quosep-qci = { git = "https://github.com/quosep/qci", rev = "e449fa5bc9743557078e98579f15b56059ad557e", default-features = false }
-quosep-qsim = { git = "https://github.com/quosep/qsim", rev = "b62c496c02452ece42db77589fecb08f0cb7e66d" }
+quosep-qsim = { git = "https://github.com/quosep/qsim", rev = "5c2dceb0642e1dc764f17d3f637951851aa3e09f" }
 thiserror = "2"
