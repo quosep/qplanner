@@ -23,6 +23,7 @@ pub struct CircuitProfile {
     pub measurement_count: usize,
     pub reset_count: usize,
     pub barrier_count: usize,
+    pub classical_if_count: usize,
     pub max_gate_arity: usize,
     pub max_control_count: usize,
     pub has_negative_controls: bool,
@@ -39,11 +40,13 @@ impl CircuitProfile {
         let mut profile = Self {
             num_qubits: circuit.num_qubits,
             num_clbits: circuit.num_clbits,
-            operation_count: circuit.operations.len(),
+            operation_count: circuit.operations.len()
+                + circuit.blocks.iter().map(|block| block.operations.len()).sum::<usize>(),
             gate_count: 0,
             measurement_count: 0,
             reset_count: 0,
             barrier_count: 0,
+            classical_if_count: 0,
             max_gate_arity: 0,
             max_control_count: 0,
             has_negative_controls: false,
@@ -52,7 +55,11 @@ impl CircuitProfile {
             required_features: circuit.required_features.clone(),
         };
 
-        for operation in &circuit.operations {
+        for operation in circuit
+            .operations
+            .iter()
+            .chain(circuit.blocks.iter().flat_map(|block| block.operations.iter()))
+        {
             match operation {
                 Operation::Gate(gate) => {
                     profile.gate_count += 1;
@@ -78,6 +85,7 @@ impl CircuitProfile {
                 Operation::Measure { .. } => profile.measurement_count += 1,
                 Operation::Reset { .. } => profile.reset_count += 1,
                 Operation::Barrier { .. } => profile.barrier_count += 1,
+                Operation::IfElse { .. } => profile.classical_if_count += 1,
             }
         }
 
