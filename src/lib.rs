@@ -59,11 +59,12 @@ impl CircuitProfile {
             required_features: circuit.required_features.clone(),
         };
 
-        for operation in circuit
-            .operations
-            .iter()
-            .chain(circuit.blocks.iter().flat_map(|block| block.operations.iter()))
-        {
+        for operation in circuit.operations.iter().chain(
+            circuit
+                .blocks
+                .iter()
+                .flat_map(|block| block.operations.iter()),
+        ) {
             match operation {
                 Operation::Gate(gate) => {
                     profile.gate_count += 1;
