@@ -41,7 +41,11 @@ impl CircuitProfile {
             num_qubits: circuit.num_qubits,
             num_clbits: circuit.num_clbits,
             operation_count: circuit.operations.len()
-                + circuit.blocks.iter().map(|block| block.operations.len()).sum::<usize>(),
+                + circuit
+                    .blocks
+                    .iter()
+                    .map(|block| block.operations.len())
+                    .sum::<usize>(),
             gate_count: 0,
             measurement_count: 0,
             reset_count: 0,
