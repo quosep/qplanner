@@ -60,3 +60,6 @@ The first planner is deterministic and capability-based. It does not predict run
 See the [QPlanner specification](https://github.com/quosep/docs/blob/main/specifications/qplanner.md) for the normative contract.
 
 **Implementation status:** Initial Rust planner is implemented with QCI circuit profiling, explicit backend selection, deterministic built-in automatic selection, request-level preflight, and rejection explanations. The GitHub Actions workflow runs formatting, Clippy, and unit tests.
+
+
+Circuit profiles include operations inside every QCI operation block and report `classical_if_count`. Backend selection checks the required `dynamic.classical_if` feature against backend capabilities; the QSim reference trajectory and stabilizer backends support it.
