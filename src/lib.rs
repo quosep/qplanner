@@ -86,6 +86,7 @@ impl CircuitProfile {
                 Operation::Reset { .. } => profile.reset_count += 1,
                 Operation::Barrier { .. } => profile.barrier_count += 1,
                 Operation::IfElse { .. } => profile.classical_if_count += 1,
+                Operation::IfElse { .. } => profile.classical_if_count += 1,
             }
         }
 
