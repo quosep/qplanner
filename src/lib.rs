@@ -91,7 +91,6 @@ impl CircuitProfile {
                 Operation::Reset { .. } => profile.reset_count += 1,
                 Operation::Barrier { .. } => profile.barrier_count += 1,
                 Operation::IfElse { .. } => profile.classical_if_count += 1,
-                Operation::IfElse { .. } => profile.classical_if_count += 1,
             }
         }
 
@@ -307,7 +306,8 @@ fn rejection_for(backend: BackendId, error: SimulationError) -> CandidateRejecti
         }
         SimulationError::AllocationFailed(_)
         | SimulationError::InvalidTableau
-        | SimulationError::ReferenceExecution(_) => RejectionCode::BackendInternalError,
+        | SimulationError::ReferenceExecution(_)
+        | SimulationError::ClassicalExpression(_) => RejectionCode::BackendInternalError,
     };
 
     CandidateRejection {
